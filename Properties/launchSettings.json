@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "ArtaloPDF": {
+      "commandName": "Project",
+      "commandLineArgs": "input.docx output.pdf"
+    }
+  }
+}

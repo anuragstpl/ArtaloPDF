@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cmd /c \"dir D:\\\\Projects\\\\ArtaloPDF /s /b\" 2>&1 | head -80)",
+      "Bash(cd:*)",
+      "Bash(rm:*)",
+      "Read(//c/Users/ASUS/AppData/Local/Temp/**)",
+      "Bash(powershell -Command \":*)",
+      "Bash(find:*)",
+      "Bash(wc:*)"
+    ]
+  }
+}

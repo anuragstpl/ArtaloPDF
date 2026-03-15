@@ -1,0 +1,400 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ArtaloPDF</name>
+    </assembly>
+    <members>
+        <member name="T:ArtaloPDF.ArtaloPdfConverter">
+            <summary>
+            Entry point for the ArtaloPDF class library.
+            Provides methods to convert documents to PDF and to merge PDF documents.
+            </summary>
+        </member>
+        <member name="M:ArtaloPDF.ArtaloPdfConverter.ConvertToPdf(System.String,ArtaloPDF.Converters.ConversionOptions)">
+            <summary>
+            Converts a single file to a PDF and returns the raw PDF bytes.
+            </summary>
+            <param name="inputFilePath">Path to the source file (.docx, .doc, .xlsx, .xls, .pptx, .ppt, .txt, .html, .htm, .jpg, .png, .bmp, .gif).</param>
+            <param name="options">Optional page layout options. Uses A4 portrait with 1-inch margins when null.</param>
+            <returns>A byte array containing the complete PDF document.</returns>
+            <exception cref="T:System.NotSupportedException">Thrown when the file extension is not supported.</exception>
+            <exception cref="T:System.IO.FileNotFoundException">Thrown when the input file does not exist.</exception>
+        </member>
+        <member name="M:ArtaloPDF.ArtaloPdfConverter.ConvertToPdf(System.String,System.String,ArtaloPDF.Converters.ConversionOptions)">
+            <summary>
+            Converts a single file to a PDF and writes it to the given output path.
+            </summary>
+        </member>
+        <member name="M:ArtaloPDF.ArtaloPdfConverter.ConvertToPdf(System.String,System.IO.Stream,ArtaloPDF.Converters.ConversionOptions)">
+            <summary>
+            Converts a single file to a PDF and writes it to the provided stream.
+            </summary>
+        </member>
+        <member name="M:ArtaloPDF.ArtaloPdfConverter.MergePdfs(System.Collections.Generic.IEnumerable{System.Byte[]})">
+            <summary>
+            Merges multiple PDF byte arrays into a single PDF document.
+            Each input PDF was previously produced by <see cref="M:ArtaloPDF.ArtaloPdfConverter.ConvertToPdf(System.String,ArtaloPDF.Converters.ConversionOptions)"/> or by this library.
+            </summary>
+            <param name="pdfDocuments">The PDF documents to merge, in order.</param>
+            <returns>A byte array containing the merged PDF.</returns>
+        </member>
+        <member name="M:ArtaloPDF.ArtaloPdfConverter.MergePdfFiles(System.Collections.Generic.IEnumerable{System.String})">
+            <summary>
+            Merges multiple PDF files from disk into a single PDF document.
+            </summary>
+            <param name="pdfFilePaths">Paths to the PDF files to merge, in order.</param>
+            <returns>A byte array containing the merged PDF.</returns>
+        </member>
+        <member name="M:ArtaloPDF.ArtaloPdfConverter.MergePdfFiles(System.Collections.Generic.IEnumerable{System.String},System.String)">
+            <summary>
+            Merges multiple PDF files from disk into a single PDF and writes it to the output path.
+            </summary>
+        </member>
+        <member name="M:ArtaloPDF.ArtaloPdfConverter.ConvertAndMerge(System.Collections.Generic.IEnumerable{System.String},ArtaloPDF.Converters.ConversionOptions)">
+            <summary>
+            Converts multiple source files (of any supported format) and merges them into one PDF document.
+            Files are appended in the order provided. Each file may have a different format.
+            </summary>
+            <param name="inputFilePaths">Paths to the source files to convert and merge.</param>
+            <param name="options">Optional page layout options applied to all conversions.</param>
+            <returns>A byte array containing the merged PDF.</returns>
+        </member>
+        <member name="M:ArtaloPDF.ArtaloPdfConverter.ConvertAndMerge(System.Collections.Generic.IEnumerable{System.String},System.String,ArtaloPDF.Converters.ConversionOptions)">
+            <summary>
+            Converts multiple source files and merges them into one PDF, writing the result to disk.
+            </summary>
+        </member>
+        <member name="P:ArtaloPDF.ArtaloPdfConverter.SupportedExtensions">
+            <summary>Returns the list of supported input file extensions.</summary>
+        </member>
+        <member name="M:ArtaloPDF.ArtaloPdfConverter.IsSupported(System.String)">
+            <summary>Returns true if the given file extension is supported.</summary>
+        </member>
+        <member name="T:ArtaloPDF.Converters.ConverterFactory">
+            <summary>Routes input files to the correct converter by extension.</summary>
+        </member>
+        <member name="T:ArtaloPDF.Converters.DocConverter">
+            <summary>Converts .doc (Word 97-2003 binary) to PDF via OLE2 + Word Binary Format parsing.</summary>
+        </member>
+        <member name="T:ArtaloPDF.Converters.DocxConverter">
+            <summary>Converts .docx (Office Open XML) files to PDF.</summary>
+        </member>
+        <member name="T:ArtaloPDF.Converters.HtmlConverter">
+            <summary>Converts HTML (.html, .htm) files to PDF layout pages.</summary>
+        </member>
+        <member name="M:ArtaloPDF.Converters.HtmlConverter.InlineBuffer.ForceBreak(ArtaloPDF.Converters.HtmlConverter)">
+            <summary>Force a line break from outside the buffer (e.g. &lt;br&gt;).</summary>
+        </member>
+        <member name="T:ArtaloPDF.Converters.ConversionResult">
+            <summary>
+            Result of a conversion: positioned pages + optional Document model
+            (for PdfWriter image lookup).
+            </summary>
+        </member>
+        <member name="T:ArtaloPDF.Converters.IDocumentConverter">
+            <summary>Interface all format converters must implement.</summary>
+        </member>
+        <member name="P:ArtaloPDF.Converters.IDocumentConverter.SupportedExtensions">
+            <summary>File extensions this converter handles (lower-case, with dot).</summary>
+        </member>
+        <member name="M:ArtaloPDF.Converters.IDocumentConverter.Convert(System.String,ArtaloPDF.Converters.ConversionOptions)">
+            <summary>Convert the input file to a ConversionResult (pages + document).</summary>
+        </member>
+        <member name="T:ArtaloPDF.Converters.ImageConverter">
+            <summary>Converts image files (.jpg, .jpeg, .png, .bmp, .gif) to single-page PDF.</summary>
+        </member>
+        <member name="T:ArtaloPDF.Converters.PptConverter">
+            <summary>Converts .ppt (PowerPoint 97-2003 binary) to PDF via OLE2 + PowerPoint binary record parsing.</summary>
+        </member>
+        <member name="M:ArtaloPDF.Converters.PptConverter.EmitWrappedText(ArtaloPDF.Layout.LayoutPage,System.String,System.Single,System.Single,System.Single,System.Single,System.Single,System.Single,System.String,System.Single,System.Single,System.Collections.Generic.List{ArtaloPDF.Layout.LayoutPage})">
+            <summary>Emits word-wrapped text, starting new pages as needed. Returns updated curY.</summary>
+        </member>
+        <member name="T:ArtaloPDF.Converters.PptxConverter">
+            <summary>Converts .pptx (PowerPoint Open XML) to PDF. Each slide becomes one page.</summary>
+        </member>
+        <member name="T:ArtaloPDF.Converters.TxtConverter">
+            <summary>Converts plain-text (.txt) files to PDF layout pages.</summary>
+        </member>
+        <member name="M:ArtaloPDF.Converters.TxtConverter.WordWrap(System.String,System.String,System.Single,System.Single)">
+            <summary>
+            Greedy word-wrap: split <paramref name="text"/> into lines that each fit
+            within <paramref name="maxWidth"/> points.
+            </summary>
+        </member>
+        <member name="M:ArtaloPDF.Converters.TxtConverter.DetectAndDecode(System.Byte[])">
+            <summary>Detect BOM and return decoded string.</summary>
+        </member>
+        <member name="T:ArtaloPDF.Converters.XlsConverter">
+            <summary>Converts .xls (Excel 97-2003, BIFF8) to PDF via OLE2 + BIFF record parsing.</summary>
+        </member>
+        <member name="T:ArtaloPDF.Converters.XlsxConverter">
+            <summary>Converts .xlsx (Excel Open XML) files to PDF layout pages.</summary>
+        </member>
+        <member name="M:ArtaloPDF.Converters.XlsxConverter.ParseCellRef(System.String)">
+            <summary>Parse "A1" → (row=0, col=0), "BC42" → (row=41, col=54).</summary>
+        </member>
+        <member name="M:ArtaloPDF.Converters.XlsxConverter.ColIndexToLetter(System.Int32)">
+            <summary>0-based col index → column letter label (0→A, 25→Z, 26→AA).</summary>
+        </member>
+        <member name="M:ArtaloPDF.Converters.XlsxConverter.TruncateToWidth(System.String,System.String,System.Single,System.Single)">
+            <summary>Truncate text so it fits within maxWidthPt.</summary>
+        </member>
+        <member name="M:ArtaloPDF.Converters.XlsxConverter.FormatNumber(System.String,System.Int32,System.Collections.Generic.List{ArtaloPDF.Converters.XlsxConverter.XfStyle})">
+            <summary>Format a numeric cell value for display, applying simple number format rules.</summary>
+        </member>
+        <member name="M:ArtaloPDF.Converters.XlsxConverter.IsUsableBgColor(System.String)">
+            <summary>Returns true if the color string represents a real (non-white, non-null) fill.</summary>
+        </member>
+        <member name="T:ArtaloPDF.Fonts.AfmMetrics">
+             <summary>
+             Adobe Font Metrics (AFM) width data for the 14 standard PDF fonts.
+             Widths are in 1/1000 of a point unit (per em). To get actual points:
+               width_pt = widths[charCode] * fontSize / 1000.0
+            
+             Sources: Adobe AFM files (public domain data from Adobe Type Tools).
+             Index = WinAnsi (Windows-1252) character code for Latin fonts.
+             </summary>
+        </member>
+        <member name="M:ArtaloPDF.Fonts.AfmMetrics.MeasureString(System.String,System.String,System.Single)">
+            <summary>Measure the width of a string in points.</summary>
+        </member>
+        <member name="M:ArtaloPDF.Fonts.AfmMetrics.GetLineHeight(System.String,System.Single)">
+            <summary>Get the line height (ascent + |descent|) in points.</summary>
+        </member>
+        <member name="M:ArtaloPDF.Fonts.AfmMetrics.CharToWinAnsi(System.Char)">
+            <summary>Map a Unicode char to its Windows-1252 code point. Returns -1 if unmappable.</summary>
+        </member>
+        <member name="M:ArtaloPDF.Fonts.AfmMetrics.EncodeWinAnsi(System.String)">
+            <summary>Encode a string to WinAnsi bytes, replacing unmappable chars with '?'.</summary>
+        </member>
+        <member name="T:ArtaloPDF.Fonts.FontMapper">
+            <summary>Maps Word/Windows font names to standard PDF font base names.</summary>
+        </member>
+        <member name="M:ArtaloPDF.Fonts.FontMapper.GetPdfBaseName(System.String)">
+            <summary>Get the PDF standard font base name for a Word font name.</summary>
+        </member>
+        <member name="M:ArtaloPDF.Fonts.FontMapper.Resolve(System.String,System.Boolean,System.Boolean)">
+            <summary>Resolve full standard PDF font name given Word font + bold + italic.</summary>
+        </member>
+        <member name="T:ArtaloPDF.Images.JpegImage">
+            <summary>Parses JPEG headers to extract image metadata without decoding pixels.</summary>
+        </member>
+        <member name="T:ArtaloPDF.Images.PngDecoder">
+            <summary>
+            Decodes PNG images to raw RGB(A) pixel data for embedding in PDF.
+            Handles color types 2 (RGB), 6 (RGBA), 0 (Grayscale), 3 (Indexed), 4 (Gray+Alpha).
+            </summary>
+        </member>
+        <member name="T:ArtaloPDF.Layout.LayoutBox">
+            <summary>A positioned, renderable unit on a page.</summary>
+        </member>
+        <member name="T:ArtaloPDF.Layout.LayoutEngine">
+            <summary>Converts the Document model into a list of LayoutPages with positioned boxes.</summary>
+        </member>
+        <member name="T:ArtaloPDF.Layout.LayoutPage">
+            <summary>A fully laid-out page ready for PDF rendering.</summary>
+        </member>
+        <member name="T:ArtaloPDF.Layout.LineBreaker">
+            <summary>Breaks a list of resolved (text, font, size) fragments into lines that fit a given width.</summary>
+        </member>
+        <member name="M:ArtaloPDF.Layout.LineBreaker.BreakIntoLines(System.Collections.Generic.IEnumerable{ArtaloPDF.Layout.LineBreaker.Fragment},System.Single)">
+            <summary>Break resolved fragments into lines that fit <paramref name="availableWidth"/>.</summary>
+        </member>
+        <member name="M:ArtaloPDF.Layout.LineBreaker.SplitFitFragment(ArtaloPDF.Layout.LineBreaker.Fragment,System.Single)">
+            <summary>Force-split a fragment character by character to fit availableWidth.</summary>
+        </member>
+        <member name="M:ArtaloPDF.Layout.LineBreaker.RunsToFragments(System.Collections.Generic.IEnumerable{System.ValueTuple{System.String,System.String,System.Single,System.String,System.String,System.Boolean,System.Boolean,System.ValueTuple{System.Single,System.Boolean,System.Boolean,System.Boolean,System.Boolean,System.String,System.Single,System.ValueTuple{System.Single}}}},System.Single)">
+            <summary>Convert paragraph runs into a flat list of fragments (words + spaces + breaks).</summary>
+        </member>
+        <member name="T:ArtaloPDF.Layout.TableLayout">
+            <summary>Two-pass table layout: determines column widths then lays out cells.</summary>
+        </member>
+        <member name="M:ArtaloPDF.Layout.TableLayout.Layout(ArtaloPDF.Model.Table,System.Single,System.Single,System.Single,System.Single,System.Single,System.Single,System.Collections.Generic.List{ArtaloPDF.Layout.LayoutBox})">
+            <summary>
+            Layout a table into a list of LayoutBoxes positioned starting at (startX, startY) PDF coords.
+            Returns the total height consumed.
+            </summary>
+        </member>
+        <member name="P:ArtaloPDF.Model.Paragraph.IsPageBreak">
+            <summary>True if this paragraph contains only a single explicit page break.</summary>
+        </member>
+        <member name="M:ArtaloPDF.Model.RunProperties.Clone">
+            <summary>Deep clone for style inheritance merging.</summary>
+        </member>
+        <member name="M:ArtaloPDF.Model.RunProperties.MergeFrom(ArtaloPDF.Model.RunProperties)">
+            <summary>Apply overrides from <paramref name="over"/> onto this (null = don't override).</summary>
+        </member>
+        <member name="T:ArtaloPDF.Ole2.CompoundFile">
+            <summary>
+            Reader for the Microsoft Compound Document File Format (OLE2/CFBF),
+            used by legacy Office formats such as .doc, .xls, and .ppt.
+            </summary>
+        </member>
+        <member name="M:ArtaloPDF.Ole2.CompoundFile.Open(System.String)">
+            <summary>Opens a compound file from a file path.</summary>
+        </member>
+        <member name="M:ArtaloPDF.Ole2.CompoundFile.Open(System.Byte[])">
+            <summary>Opens a compound file from a byte array (data is not copied).</summary>
+        </member>
+        <member name="M:ArtaloPDF.Ole2.CompoundFile.ReadStream(System.String)">
+            <summary>
+            Returns the raw bytes of the named stream (case-insensitive).
+            Returns <c>null</c> if the stream does not exist.
+            </summary>
+        </member>
+        <member name="M:ArtaloPDF.Ole2.CompoundFile.ListStreams">
+            <summary>Lists all stream (non-storage) names in the directory.</summary>
+        </member>
+        <member name="M:ArtaloPDF.Ole2.CompoundFile.Dispose">
+            <inheritdoc/>
+        </member>
+        <member name="M:ArtaloPDF.Ole2.CompoundFile.ReadSectorChain(System.UInt32)">
+            <summary>
+            Reads a regular-sector chain starting at <paramref name="startSector"/>,
+            following the FAT until ENDOFCHAIN, and returns the concatenated bytes.
+            </summary>
+        </member>
+        <member name="M:ArtaloPDF.Ole2.CompoundFile.ReadSectorChain(System.UInt32,System.UInt64)">
+            <summary>
+            Reads exactly <paramref name="knownSize"/> bytes from a sector chain,
+            without over-reading (useful when the caller knows the logical size).
+            </summary>
+        </member>
+        <member name="M:ArtaloPDF.Ole2.CompoundFile.ReadMiniSectorChain(System.UInt32,System.UInt32)">
+            <summary>
+            Reads a mini-sector chain, returning exactly <paramref name="size"/> bytes.
+            </summary>
+        </member>
+        <member name="M:ArtaloPDF.Ole2.CompoundFile.SectorOffset(System.UInt32)">
+            <summary>Returns the byte offset of sector <paramref name="sector"/> in <c>_data</c>.</summary>
+        </member>
+        <member name="T:ArtaloPDF.Pdf.PdfContentStream">
+            <summary>
+            Builds a PDF page content stream from LayoutBoxes.
+            Tracks the current graphics state to minimize redundant PDF operators.
+            </summary>
+        </member>
+        <member name="M:ArtaloPDF.Pdf.PdfContentStream.EmitBoxes(System.Collections.Generic.IEnumerable{ArtaloPDF.Layout.LayoutBox},System.Single)">
+            <summary>Emit all boxes for a page.</summary>
+        </member>
+        <member name="T:ArtaloPDF.Pdf.PdfMerger">
+            <summary>
+            Merges multiple PDF 1.4 documents (as produced by PdfWriter) into a single PDF.
+            Works by parsing each PDF's indirect objects, renumbering them to avoid conflicts,
+            then combining all page objects under a single new Pages tree.
+            </summary>
+        </member>
+        <member name="P:ArtaloPDF.Pdf.PdfMerger.PdfDoc.Objects">
+            <summary>All indirect objects keyed by their original object number.</summary>
+        </member>
+        <member name="P:ArtaloPDF.Pdf.PdfMerger.PdfDoc.CatalogObjNum">
+            <summary>Object number of the Catalog.</summary>
+        </member>
+        <member name="P:ArtaloPDF.Pdf.PdfMerger.PdfDoc.PagesObjNum">
+            <summary>Object number of the Pages tree root.</summary>
+        </member>
+        <member name="P:ArtaloPDF.Pdf.PdfMerger.PdfDoc.PageObjNums">
+            <summary>Ordered list of page object numbers (in presentation order).</summary>
+        </member>
+        <member name="P:ArtaloPDF.Pdf.PdfMerger.PdfDoc.MaxObjNum">
+            <summary>Highest object number in this document.</summary>
+        </member>
+        <member name="M:ArtaloPDF.Pdf.PdfMerger.RenumberRefs(System.String,System.Int32)">
+            <summary>
+            Shifts all indirect object references "N 0 R" in <paramref name="body"/> by <paramref name="offset"/>.
+            Skips references in stream content (between "stream\n" and "\nendstream") to avoid
+            corrupting binary stream data that happen to contain digit sequences.
+            </summary>
+        </member>
+        <member name="T:ArtaloPDF.Pdf.PdfStreamWriter">
+            <summary>Wraps a Stream and provides PDF-specific write helpers, tracking byte offsets.</summary>
+        </member>
+        <member name="M:ArtaloPDF.Pdf.PdfStreamWriter.WriteName(System.String)">
+            <summary>Write a PDF name object (e.g., "/Type").</summary>
+        </member>
+        <member name="M:ArtaloPDF.Pdf.PdfStreamWriter.WriteInt(System.Int32)">
+            <summary>Write an integer.</summary>
+        </member>
+        <member name="M:ArtaloPDF.Pdf.PdfStreamWriter.WriteFloat(System.Single)">
+            <summary>Write a float formatted for PDF (max 4 decimal places, no trailing zeros).</summary>
+        </member>
+        <member name="M:ArtaloPDF.Pdf.PdfStreamWriter.WriteLiteralString(System.Byte[])">
+            <summary>Write a PDF literal string "(text)" with escaping.</summary>
+        </member>
+        <member name="T:ArtaloPDF.Pdf.PdfWriter">
+            <summary>Assembles a complete PDF 1.4 document from a list of LayoutPages.</summary>
+        </member>
+        <member name="T:ArtaloPDF.Pdf.XrefTable">
+            <summary>Tracks byte offsets of PDF indirect objects and writes the cross-reference table.</summary>
+        </member>
+        <member name="M:ArtaloPDF.Pdf.XrefTable.AllocateAndRecord(System.Int64)">
+            <summary>Allocate the next object number and record its current stream position.</summary>
+        </member>
+        <member name="M:ArtaloPDF.Pdf.XrefTable.Allocate">
+            <summary>Pre-allocate an object number (position recorded later).</summary>
+        </member>
+        <member name="M:ArtaloPDF.Pdf.XrefTable.RecordPosition(System.Int32,System.Int64)">
+            <summary>Record the position for a previously allocated object number.</summary>
+        </member>
+        <member name="M:ArtaloPDF.Pdf.XrefTable.WriteTo(ArtaloPDF.Pdf.PdfStreamWriter)">
+            <summary>Write the xref section to the stream. Returns byte offset where xref starts.</summary>
+        </member>
+        <member name="T:ArtaloPDF.Reader.DocxPackage">
+            <summary>Opens a DOCX (ZIP) and provides access to its parts.</summary>
+        </member>
+        <member name="M:ArtaloPDF.Reader.DocxPackage.GetPartBytes(System.String)">
+            <summary>Returns the raw bytes of a ZIP entry, or null if not found.</summary>
+        </member>
+        <member name="M:ArtaloPDF.Reader.DocxPackage.GetXml(System.String)">
+            <summary>Parses an XML part. Returns null if part not found.</summary>
+        </member>
+        <member name="M:ArtaloPDF.Reader.DocxPackage.ListMediaEntries">
+            <summary>Lists all media entries (images) under word/media/.</summary>
+        </member>
+        <member name="M:ArtaloPDF.Reader.DocxPackage.ListAllEntries">
+            <summary>Lists all ZIP entry names (for debugging).</summary>
+        </member>
+        <member name="T:ArtaloPDF.Reader.DocxReader">
+            <summary>Parses a DocxPackage into a Document model.</summary>
+        </member>
+        <member name="T:ArtaloPDF.Reader.NS">
+            <summary>All OOXML namespace constants used throughout parsing.</summary>
+        </member>
+        <member name="T:ArtaloPDF.Styles.NumberingResolver">
+            <summary>Tracks list counters and generates list label strings.</summary>
+        </member>
+        <member name="M:ArtaloPDF.Styles.NumberingResolver.GetLabel(System.Int32,System.Int32)">
+            <summary>Returns the label text for a list item and advances the counter.</summary>
+        </member>
+        <member name="T:ArtaloPDF.Styles.StyleResolver">
+            <summary>
+            Resolves effective run/paragraph properties by walking the full style inheritance chain.
+            Effective property = direct formatting → character style → paragraph style chain → doc defaults → hardcoded defaults
+            </summary>
+        </member>
+        <member name="M:ArtaloPDF.Styles.StyleResolver.ResolveRunProperties(ArtaloPDF.Model.Run,ArtaloPDF.Model.Paragraph)">
+            <summary>Resolve effective run properties for a run in context of its paragraph.</summary>
+        </member>
+        <member name="M:ArtaloPDF.Styles.StyleResolver.ResolveParagraphProperties(ArtaloPDF.Model.Paragraph)">
+            <summary>Resolve effective paragraph properties for a paragraph.</summary>
+        </member>
+        <member name="M:ArtaloPDF.Styles.StyleResolver.ApplyParagraphStyleRunChain(ArtaloPDF.Model.RunProperties,System.String)">
+            <summary>Apply paragraph style chain's rPr onto a RunProperties (for default run props).</summary>
+        </member>
+        <member name="M:ArtaloPDF.Styles.StyleResolver.GetStyleChain(System.String,ArtaloPDF.Model.StyleType)">
+            <summary>Return style chain from root (basedOn ancestor) down to the given style.</summary>
+        </member>
+        <member name="M:ArtaloPDF.Styles.StyleResolver.ResolveNumberingLevel(ArtaloPDF.Model.ParagraphProperties)">
+            <summary>Get the effective NumberingLevel for a paragraph.</summary>
+        </member>
+        <member name="T:ArtaloPDF.Styles.ThemeReader">
+            <summary>Parses theme1.xml and populates Document.ThemeColors and ThemeFonts.</summary>
+        </member>
+        <member name="M:ArtaloPDF.Styles.ThemeReader.ResolveThemeColor(ArtaloPDF.Model.Document,System.String,System.String,System.String)">
+            <summary>Resolve a theme color name to a hex string using the document's color map.</summary>
+        </member>
+        <member name="T:ArtaloPDF.TestDocxGenerator">
+            <summary>Generates a minimal test DOCX file in memory for end-to-end testing.</summary>
+        </member>
+    </members>
+</doc>

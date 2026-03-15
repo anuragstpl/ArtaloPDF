@@ -1,0 +1,14 @@
+D:\Projects\ArtaloPDF\bin\Release\net8.0\ArtaloPDF.exe
+D:\Projects\ArtaloPDF\bin\Release\net8.0\ArtaloPDF.deps.json
+D:\Projects\ArtaloPDF\bin\Release\net8.0\ArtaloPDF.runtimeconfig.json
+D:\Projects\ArtaloPDF\bin\Release\net8.0\ArtaloPDF.dll
+D:\Projects\ArtaloPDF\bin\Release\net8.0\ArtaloPDF.pdb
+D:\Projects\ArtaloPDF\obj\Release\net8.0\ArtaloPDF.GeneratedMSBuildEditorConfig.editorconfig
+D:\Projects\ArtaloPDF\obj\Release\net8.0\ArtaloPDF.AssemblyInfoInputs.cache
+D:\Projects\ArtaloPDF\obj\Release\net8.0\ArtaloPDF.AssemblyInfo.cs
+D:\Projects\ArtaloPDF\obj\Release\net8.0\ArtaloPDF.csproj.CoreCompileInputs.cache
+D:\Projects\ArtaloPDF\obj\Release\net8.0\ArtaloPDF.dll
+D:\Projects\ArtaloPDF\obj\Release\net8.0\refint\ArtaloPDF.dll
+D:\Projects\ArtaloPDF\obj\Release\net8.0\ArtaloPDF.pdb
+D:\Projects\ArtaloPDF\obj\Release\net8.0\ArtaloPDF.genruntimeconfig.cache
+D:\Projects\ArtaloPDF\obj\Release\net8.0\ref\ArtaloPDF.dll

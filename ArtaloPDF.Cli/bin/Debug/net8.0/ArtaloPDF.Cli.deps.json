@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "ArtaloPDF.Cli/1.0.0": {
+        "dependencies": {
+          "ArtaloPDF": "1.0.0"
+        },
+        "runtime": {
+          "ArtaloPDF.Cli.dll": {}
+        }
+      },
+      "ArtaloPDF/1.0.0": {
+        "runtime": {
+          "ArtaloPDF.dll": {
+            "assemblyVersion": "1.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "ArtaloPDF.Cli/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "ArtaloPDF/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

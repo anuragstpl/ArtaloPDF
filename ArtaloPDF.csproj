@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <AssemblyName>ArtaloPDF</AssemblyName>
+    <RootNamespace>ArtaloPDF</RootNamespace>
+    <Optimize>true</Optimize>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Exclude the CLI console app entry point and its subdirectory from the library build -->
+    <Compile Remove="Program.cs" />
+    <Compile Remove="ArtaloPDF.Cli\**" />
+  </ItemGroup>
+
+</Project>
